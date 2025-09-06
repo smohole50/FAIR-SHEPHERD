@@ -1,0 +1,19 @@
+{
+
+  "uci": {
+    "host_to_place": {
+      "feature": "native_country",
+      "resolver": "country_name_to_dcid"
+    },
+    "population_marginals": {
+      "sex": {
+        "Male": 0.51,
+        "Female": 0.49
+      }
+    }
+  },
+  "aof": {
+    "host_to_place": null,
+    "population_marginals": {}
+  }
+}

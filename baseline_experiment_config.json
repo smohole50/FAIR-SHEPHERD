@@ -1,0 +1,119 @@
+{
+  "runtime_config": {
+    "version": "config-driven-v2",
+    "test_size": 0.3,
+    "random_state": 42,
+    "epochs": 10,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "results_db": "experiment_results.db"
+  },
+  "datasets": {
+    "uci": {
+      "db_info": {
+        "db_file": "data/uci_adult.db",
+        "table_name": "income_data"
+      },
+      "results_table_baselines": "uci_adult_baselines_final",
+      "experiments": {
+        "work_patterns_non_us": {
+          "description": "Work Patterns (Non-US)",
+          "host_features": [
+            "age",
+            "workclass",
+            "hours_per_week"
+          ],
+          "sensitive_cols": [
+            "sex",
+            "race"
+          ],
+          "target_column_logic": {
+            "type": "boolean_and",
+            "conditions": [
+              {
+                "column": "income",
+                "op": "eq",
+                "value": ">50K"
+              }
+            ]
+          },
+          "row_filter_logic": {
+            "type": "boolean_and",
+            "conditions": [
+              {
+                "column": "native_country",
+                "op": "ne",
+                "value": "United-States"
+              }
+            ]
+          },
+          "calibration": {
+            "enable_calib": true,
+            "target_pos_rate": 0.05
+          }
+        },
+        "immigration_and_exec_roles": {
+          "description": "Immigration & Executive Roles",
+          "host_features": [
+            "age",
+            "native_country"
+          ],
+          "sensitive_cols": [
+            "sex",
+            "race"
+          ],
+          "target_column_logic": {
+            "type": "boolean_and",
+            "conditions": [
+              {
+                "column": "income",
+                "op": "eq",
+                "value": ">50K"
+              }
+            ]
+          },
+          "row_filter_logic": null,
+          "calibration": {
+            "enable_calib": true,
+            "target_pos_rate": 0.05
+          }
+        }
+      }
+    },
+    "aof": {
+      "db_info": {
+        "db_file": "data/aof_data.db",
+        "table_name": "aof_data"
+      },
+      "results_table_baselines": "aof_baselines_final",
+      "experiments": {
+        "credit_history": {
+          "description": "Credit History",
+          "host_features": [
+            "credit_risk_score",
+            "bank_months_count",
+            "session_length_in_minutes"
+          ],
+          "sensitive_cols": [
+            "is_age_50_plus"
+          ],
+          "target_column_logic": {
+            "type": "boolean_and",
+            "conditions": [
+              {
+                "column": "is_fraud",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          },
+          "row_filter_logic": null,
+          "calibration": {
+            "enable_calib": true,
+            "target_pos_rate": 0.02
+          }
+        }
+      }
+    }
+  }
+}

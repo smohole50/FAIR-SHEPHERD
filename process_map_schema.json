@@ -1,0 +1,83 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FAIR-SHEPHERD Process Map",
+  "description": "A schema for defining the data workflow and potential bias sources for a machine learning system.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "workflowName": {
+        "description": "A short, descriptive name for the machine learning workflow.",
+        "type": "string"
+      },
+      "workflowDescription": {
+        "description": "A more detailed explanation of the workflow's purpose and context.",
+        "type": "string"
+      },
+      "inflow": {
+        "description": "Describes how data enters the system.",
+        "type": "object",
+        "properties": {
+          "sources": {
+            "description": "The origins of the data (e.g., census data, user logs).",
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "filters": {
+            "description": "Any filtering or selection logic applied to the data before it's used.",
+            "type": "string"
+          },
+          "potentialBiases": {
+            "description": "Potential sources of bias in the data collection or filtering process.",
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "required": ["sources", "filters", "potentialBiases"]
+      },
+      "systemProcessing": {
+        "description": "Describes the modeling process and data used.",
+        "type": "object",
+        "properties": {
+          "utility": {
+            "description": "The primary goal or utility of the machine learning model.",
+            "type": "string"
+          },
+          "observedFeatures": {
+            "description": "A list of the features available for model training (host-only data).",
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "hypothesizedUnobservedFactors": {
+            "description": "Important factors that likely influence the outcome but are not present in the data.",
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "required": ["utility", "observedFeatures", "hypothesizedUnobservedFactors"]
+      },
+      "outflow": {
+        "description": "Describes the model's outputs and their real-world impact.",
+        "type": "object",
+        "properties": {
+          "predictions": {
+            "description": "What the model predicts (e.g., a risk score, a classification).",
+            "type": "string"
+          },
+          "downstreamActions": {
+            "description": "Real-world actions taken based on the model's predictions.",
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "potentialHarmsOrFeedbackLoops": {
+            "description": "Potential negative consequences or self-reinforcing cycles caused by the model's deployment.",
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "required": ["predictions", "downstreamActions", "potentialHarmsOrFeedbackLoops"]
+      }
+    },
+    "required": ["workflowName", "workflowDescription", "inflow", "systemProcessing", "outflow"]
+  }
+}

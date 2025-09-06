@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FAIR-SHEPHERD Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1>FAIR-SHEPHERD Interactive Demo</h1>
+    <div class="custom-dataset-menu">
+        <button>Custom Datasets</button>
+        <div class="menu-items" id="custom-menu-items">
+            <a href="#" onclick="showUploadModal()"><b>+ Add New</b></a>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div id="step1" class="workflow-step active">
+        <h2>Select Dataset</h2>
+        <div id="dataset-chips">
+            <span class="chip" onclick="selectDataset('uci', false, this)">UCI Adult</span>
+            <span class="chip" onclick="selectDataset('aof', false, this)">Account Fraud</span>
+        </div>
+        <pre id="schema-output">Select a dataset to see its schema...</pre>
+    </div>
+
+    <div id="step2" class="workflow-step">
+        <h2>Define Problem</h2>
+        <textarea id="problem-definition"></textarea>
+        <button onclick="defineAndRunBaseline()">Submit Definition & Run Baseline</button>
+        <pre id="baseline-output">...</pre>
+    </div>
+
+    <div id="step3" class="workflow-step">
+        <h2>Generate Process Map</h2>
+        <button onclick="getProcessMap()">Get Process Map Suggestion</button>
+        <textarea id="process-map"></textarea>
+        <button onclick="submitProcessMap()">Submit Process Map</button>
+        <pre id="process-map-output">...</pre>
+    </div>
+
+    <div id="step3_5" class="workflow-step">
+        <h2>Get Data Commons Population Stats</h2>
+        <button onclick="getDCSuggestions()">Get DC Variable Suggestions</button>
+        <p><b>Cached DC Variables</b></p>
+        <pre id="dc-cache-output">...</pre>
+        <p><b>LLM Suggested DC Variables</b></p>
+        <textarea id="dc-vars-input"></textarea>
+        <button onclick="submitDCVars()">Submit DC Variables</button>
+    </div>
+
+    <div id="step4" class="workflow-step">
+        <h2>Build Oracle & Generate Surrogate Prompt</h2>
+        <pre id="oracle-output">...</pre>
+        <p><b>LLM Prompt for Surrogate Generation</b></p>
+        <textarea id="surrogate-prompt"></textarea>
+        <button onclick="submitLLMPrompt()">Submit Prompt to Get Code</button>
+    </div>
+
+    <div id="step5" class="workflow-step">
+        <h2>Generate Surrogate Code & Run Final Model</h2>
+        <p><b>LLM-Generated Python Code</b></p>
+        <textarea id="surrogate-code"></textarea>
+        <button onclick="runFinalModel()">Submit Code & Run Final Model</button>
+        <pre id="final-model-output">...</pre>
+    </div>
+
+    <div id="step6" class="workflow-step">
+        <h2>Final Results & Audit</h2>
+        <div class="button-group">
+            <p>Satisfied?</p>
+            <button onclick="generateAudit()">Yes, Generate Audit Trail</button>
+            <button onclick="window.location.reload()">No, Start Over</button>
+        </div>
+        <pre id="audit-trail-output">...</pre>
+        <button id="download-audit-btn" style="display:none;" onclick="downloadAudit()">Download Audit Pack</button>
+    </div>
+</div>
+
+<div id="uploadModal" class="modal">
+    <div class="modal-content">
+        <span onclick="document.getElementById('uploadModal').style.display='none'" class="close-button">&times;</span>
+        <h2>Upload a Custom CSV</h2>
+        <form id="uploadForm">
+            <input type="file" id="csvFile" name="file" accept=".csv" required>
+            <button type="submit">Upload</button>
+        </form>
+        <p id="uploadStatus"></p>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
